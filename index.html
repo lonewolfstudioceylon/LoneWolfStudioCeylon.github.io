@@ -1,8 +1,142 @@
 <!DOCTYPE html>
-<html>
-<head><title>Lone Wolf Studio Ceylon</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lone Wolf Studio Ceylon</title>
+<meta name="description" content="Lone Wolf Studio Ceylon is an indie mobile game studio from Sri Lanka. Home of Orbita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0f1836;
+  --deep:#16224b;
+  --moon:#f1efe8;
+  --mist:#aab5d6;
+  --cinnamon:#d08a45;
+  --line:rgba(170,181,214,.25);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--night);color:var(--moon);line-height:1.6;font-size:1.05rem;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cinnamon);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;font-size:1.1rem}
+nav a{margin-left:1.25rem;text-decoration:none;color:var(--mist)}
+nav a:hover{color:var(--moon)}
+
+/* Hero */
+.hero{display:grid;gap:2rem;align-items:center;padding:3rem 0 4rem}
+@media(min-width:720px){.hero{grid-template-columns:1.2fr .8fr}}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--mist);margin-top:1.25rem;max-width:34rem}
+.btn{display:inline-block;margin-top:1.75rem;padding:.85rem 1.5rem;border-radius:.5rem;background:var(--cinnamon);color:#1b1206;font-weight:600;text-decoration:none}
+.btn:hover{background:#e29c58}
+.btn.ghost{background:transparent;color:var(--moon);border:1px solid var(--line);margin-left:.5rem}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+
+.orbit{position:relative;width:min(100%,19rem);aspect-ratio:1;margin:0 auto}
+.orbit .ring{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%}
+.orbit .ring.r2{inset:18%}
+.orbit .core{position:absolute;inset:36%;border-radius:50%;background:var(--moon);box-shadow:0 0 3rem rgba(241,239,232,.35)}
+.orbit .spin{position:absolute;inset:0;animation:spin 14s linear infinite}
+.orbit .spin.s2{inset:18%;animation-duration:7s;animation-direction:reverse}
+.orbit .dot{position:absolute;top:-.55rem;left:50%;width:1.1rem;height:1.1rem;margin-left:-.55rem;border-radius:50%;background:var(--cinnamon)}
+.orbit .s2 .dot{background:var(--mist);width:.8rem;height:.8rem;margin-left:-.4rem;top:-.4rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orbit .spin{animation:none}}
+
+/* Sections */
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.01em;margin-bottom:1rem}
+.lead{color:var(--mist);max-width:38rem}
+.game{display:grid;gap:2rem}
+@media(min-width:720px){.game{grid-template-columns:1fr 1fr}}
+.panel{background:var(--deep);border-radius:.75rem;padding:1.75rem}
+.panel h3{font-size:1.15rem;margin-bottom:.75rem}
+.panel ul{padding-left:1.1rem;color:var(--mist)}
+.panel li{margin:.4rem 0}
+.contact a.mail{font-size:1.2rem;color:var(--cinnamon)}
+footer{padding:2rem 0 3rem;color:var(--mist);font-size:.9rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+</style>
+</head>
 <body>
-<h1>Lone Wolf Studio Ceylon</h1>
-<p>Game developer website.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Lone Wolf Studio Ceylon</a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Small studio.<br>Big games from Sri Lanka.</h1>
+        <p>We are an independent game studio making mobile games for players everywhere. Our first game, Orbita, is out now.</p>
+        <a class="btn" href="#games">See our game</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="spin"><div class="dot"></div></div>
+        <div class="spin s2"><div class="dot"></div></div>
+        <div class="core"></div>
+      </div>
+    </div>
+
+    <section id="games">
+      <h2>Orbita</h2>
+      <p class="lead">A mobile game from Lone Wolf Studio Ceylon. Play, climb the leaderboard and see how you rank against players around the world.</p>
+      <div class="game" style="margin-top:2rem">
+        <div class="panel">
+          <h3>Features</h3>
+          <ul>
+            <li>Global leaderboard</li>
+            <li>Sign in with Google, or play as a guest</li>
+            <li>Free to play</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Get the game</h3>
+          <p class="lead">Available on the OPPO App Market.</p>
+          <!-- TODO: replace # with your OPPO App Market link for Orbita -->
+          <a class="btn" href="#">Download on OPPO App Market</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy policy</h2>
+      <p class="lead">We explain what data our games use and why. Read the full policy for Orbita below.</p>
+      <!-- TODO: replace # with your Google Sites privacy policy link -->
+      <a class="btn" href="#">Read the privacy policy</a>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p class="lead">Questions, bug reports or business enquiries? Send us an email.</p>
+      <!-- TODO: replace with your real email address in both places -->
+      <p style="margin-top:1rem"><a class="mail" href="mailto:youremail@example.com">youremail@example.com</a></p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Lone Wolf Studio Ceylon</span>
+    <span>Made in Sri Lanka</span>
+  </div>
+</footer>
 </body>
 </html>
